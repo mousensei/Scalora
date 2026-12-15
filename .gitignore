@@ -1,0 +1,7 @@
+# Build artifacts
+*.exe
+*.pdb
+
+# Local user config and machine-specific shortcuts
+scalora.cfg
+*.lnk
