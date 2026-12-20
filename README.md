@@ -25,18 +25,21 @@ A lightweight, zero-dependency Windows tray utility for one-click primary displa
 3. 配置文件会自动保存在程序同目录的 `scalora.cfg` 中（纯文本，示例：`default=150`、`target=125`）。
 
 ### 命令行用法
-```powershell
-# 仅启动到系统托盘，不立即切换（适合加入开机自启）
-Scalora.exe --tray
-Scalora.exe -t
+在 `Scalora.exe` 所在目录打开 PowerShell，按需选择一条命令运行。
 
-# 单次切换至指定比例（若当前已是该比例则切回默认比例）
-Scalora.exe 125
-Scalora.exe --scale 150
-Scalora.exe -s 175
+```powershell
+# 仅启动到系统托盘，保留当前缩放比例
+.\Scalora.exe --tray
+
+# 在默认比例与 125% 之间切换一次
+.\Scalora.exe --scale 125
 ```
 
-> 可选缩放比例以当前主显示器实际支持范围为准（范围涵盖 `100` ~ `500`）。
+`--tray` 可简写为 `-t`。`--scale 125` 也可写成 `-s 125` 或直接写 `125`。
+
+例如，默认比例和当前比例都是 150% 时，第一次运行 `.\Scalora.exe --scale 125` 会切到 125%，再运行一次会回到 150%。命令行指定的比例只对本次切换生效，不会改写托盘里保存的目标比例。
+
+目标比例必须是主显示器支持的值，且与默认比例不同。未设置默认比例时，Scalora 使用 Windows 推荐的比例。
 
 ### 系统要求
 - Windows 10 / Windows 11（已内置 .NET Framework 4.x）
@@ -68,16 +71,21 @@ build.bat
 3. Settings are stored automatically in `scalora.cfg` next to `Scalora.exe` (e.g., `default=150`, `target=125`).
 
 ### CLI Usage
-```powershell
-# Start silently in the system tray without toggling (ideal for startup)
-Scalora.exe --tray
-Scalora.exe -t
+Open PowerShell in the folder containing `Scalora.exe` and run one of these commands.
 
-# One-shot toggle with a specific target scale
-Scalora.exe 125
-Scalora.exe --scale 150
-Scalora.exe -s 175
+```powershell
+# Start in the tray and keep the current scale
+.\Scalora.exe --tray
+
+# Toggle once between the default scale and 125%
+.\Scalora.exe --scale 125
 ```
+
+Use `-t` for `--tray`. You can also write `--scale 125` as `-s 125` or just `125`.
+
+If your default and current scales are both 150%, running `.\Scalora.exe --scale 125` switches to 125%. Run it again to return to 150%. The command leaves the target saved in the tray settings unchanged.
+
+Choose a scale your primary display supports that differs from the default. If you haven't set a default, Scalora uses the scale Windows recommends.
 
 ### Requirements
 - Windows 10 / Windows 11 (with built-in .NET Framework 4.x)
