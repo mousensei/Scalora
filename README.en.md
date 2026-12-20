@@ -1,6 +1,6 @@
 <div align="center">
 
-# Scalora
+<img alt="Scalora" src="./assets/header.svg" width="280" />
 
 **Lightweight, Zero-Dependency Windows Tray Utility for One-Click Primary Display DPI Scale Switching**
 

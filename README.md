@@ -1,6 +1,6 @@
 <div align="center">
 
-# Scalora
+<img alt="Scalora" src="./assets/header.svg" width="280" />
 
 **轻量、零依赖的 Windows 托盘工具 —— 一键瞬切主显示器 DPI 缩放比例**
 
